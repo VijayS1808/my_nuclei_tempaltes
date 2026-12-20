@@ -3,10 +3,10 @@ id: Open-Redirect
 info:
   name: Open Redirect Issues
   description: |
-    This template can be used to detect Open Redirect vulnerability in the host by checking if malicious URLs can be redirected via query parameters.
+    This template detects Open Redirect vulnerabilities by testing common redirect and callback parameters with an external URL.
   author: rahulkadavil
-  severity: Low
-  tags: Open Redirect
+  severity: low
+  tags: open-redirect,redirect
 
 requests:
   - method: GET
@@ -32,18 +32,83 @@ requests:
       - "{{BaseURL}}/?reroute=http://evil.com"
       - "{{BaseURL}}/?domain=http://evil.com"
       - "{{BaseURL}}/?Location=http://evil.com"
+      - "{{BaseURL}}/?next=http://evil.com"
+      - "{{BaseURL}}/?continue=http://evil.com"
+      - "{{BaseURL}}/?continueTo=http://evil.com"
+      - "{{BaseURL}}/?return=http://evil.com"
+      - "{{BaseURL}}/?returnTo=http://evil.com"
+      - "{{BaseURL}}/?returnUrl=http://evil.com"
+      - "{{BaseURL}}/?return_URI=http://evil.com"
+      - "{{BaseURL}}/?return_path=http://evil.com"
+      - "{{BaseURL}}/?return_to=http://evil.com"
+      - "{{BaseURL}}/?retUrl=http://evil.com"
+      - "{{BaseURL}}/?rurl=http://evil.com"
+      - "{{BaseURL}}/?redir=http://evil.com"
+      - "{{BaseURL}}/?redirectTo=http://evil.com"
+      - "{{BaseURL}}/?redirect_to=http://evil.com"
+      - "{{BaseURL}}/?redirectUri=http://evil.com"
+      - "{{BaseURL}}/?redirectUrl=http://evil.com"
+      - "{{BaseURL}}/?callback=http://evil.com"
+      - "{{BaseURL}}/?checkout_url=http://evil.com"
+      - "{{BaseURL}}/?counturl=http://evil.com"
+      - "{{BaseURL}}/?data=http://evil.com"
+      - "{{BaseURL}}/?document=http://evil.com"
+      - "{{BaseURL}}/?done=http://evil.com"
+      - "{{BaseURL}}/?download=http://evil.com"
+      - "{{BaseURL}}/?feed=http://evil.com"
+      - "{{BaseURL}}/?file=http://evil.com"
+      - "{{BaseURL}}/?host=http://evil.com"
+      - "{{BaseURL}}/?html=http://evil.com"
+      - "{{BaseURL}}/?http=http://evil.com"
+      - "{{BaseURL}}/?https=http://evil.com"
+      - "{{BaseURL}}/?image=http://evil.com"
+      - "{{BaseURL}}/?image_src=http://evil.com"
+      - "{{BaseURL}}/?image_url=http://evil.com"
+      - "{{BaseURL}}/?imageurl=http://evil.com"
+      - "{{BaseURL}}/?include=http://evil.com"
+      - "{{BaseURL}}/?media=http://evil.com"
+      - "{{BaseURL}}/?navigation=http://evil.com"
+      - "{{BaseURL}}/?open=http://evil.com"
+      - "{{BaseURL}}/?page_url=http://evil.com"
+      - "{{BaseURL}}/?pageurl=http://evil.com"
+      - "{{BaseURL}}/?path=http://evil.com"
+      - "{{BaseURL}}/?picture=http://evil.com"
+      - "{{BaseURL}}/?port=http://evil.com"
+      - "{{BaseURL}}/?proxy=http://evil.com"
+      - "{{BaseURL}}/?reference=http://evil.com"
+      - "{{BaseURL}}/?referrer=http://evil.com"
+      - "{{BaseURL}}/?req=http://evil.com"
+      - "{{BaseURL}}/?request=http://evil.com"
+      - "{{BaseURL}}/?show=http://evil.com"
+      - "{{BaseURL}}/?site=http://evil.com"
+      - "{{BaseURL}}/?source=http://evil.com"
+      - "{{BaseURL}}/?src=http://evil.com"
+      - "{{BaseURL}}/?uri=http://evil.com"
+      - "{{BaseURL}}/?val=http://evil.com"
+      - "{{BaseURL}}/?validate=http://evil.com"
+      - "{{BaseURL}}/?view=http://evil.com"
+      - "{{BaseURL}}/?window=http://evil.com"
+      - "{{BaseURL}}/?_url=http://evil.com"
+      - "{{BaseURL}}/?url2=http://evil.com"
+      - "{{BaseURL}}/evil.com/"
+      - "{{BaseURL}}///;@evil.com"
+      - "{{BaseURL}}/////evil.com"
+      - "{{BaseURL}}//evil.com/%2F.."
+      - "{{BaseURL}}//evil.com/..;/css"
+      - "{{BaseURL}}/evil%E3%80%82com"
+      - "{{BaseURL}}/%5Cevil.com"
 
     matchers-condition: and
     matchers:
       - type: status
         status:
-          - 302
           - 301
+          - 302
           - 303
           - 307
           - 308
 
       - type: regex
         regex:
-          - '(?m)^(?:Location\s*?:\s*?)(?:http?://|//)?(?:[a-zA-Z0-9\-_\.@]*)evil\.com.*$'
+          - '(?i)^(?:Location\s*?:\s*?)(?:https?://|//)?(?:[a-zA-Z0-9\-_]*\.)?evil\.com(?:\s*?)$'
         part: header
