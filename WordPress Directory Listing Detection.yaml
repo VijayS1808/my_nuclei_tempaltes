@@ -5,9 +5,9 @@ info:
   author: Manas_Harsh
   severity: info
   description: |
-    Detects the presence of an open directory listing in the `/wp-content/uploads/` directory of a WordPress site. Open directory listings can reveal sensitive files and metadata to unauthorized users.
+    Detects open directory listings in sensitive WordPress directories, including uploads, plugins, themes, WordPress core files, admin files, and the site root. Open directory listings can reveal sensitive files and metadata to unauthorized users.
   remediation: |
-    Disable directory listing in the web server configuration and restrict access to uploaded-file directories when directory indexing is not required.
+    Disable directory listing in the web server configuration and restrict access to WordPress directories when directory indexing is not required.
   reference:
     - https://www.acunetix.com/websitesecurity/directory-listing/
 
@@ -15,6 +15,12 @@ requests:
   - method: GET
     path:
       - "{{BaseURL}}/wp-content/uploads/"
+      - "{{BaseURL}}/wp-content/plugins/"
+      - "{{BaseURL}}/wp-content/themes/"
+      - "{{BaseURL}}/wp-content/"
+      - "{{BaseURL}}/wp-includes/"
+      - "{{BaseURL}}/wp-admin/"
+      - "{{BaseURL}}/"
     matchers-condition: and
     matchers:
       - type: status
@@ -22,5 +28,7 @@ requests:
           - 200  # The directory is accessible.
       - type: word
         words:
-          - "Index of /wp-content/uploads"  # Indicates the directory listing page.
+          - "Index of"
+          - "Directory Listing"
+          - "Directory listing"
 
