@@ -38,6 +38,10 @@ requests:
       - type: status
         status:
           - 302
+          - 301
+          - 303
+          - 307
+          - 308
 
       - type: regex
         regex:

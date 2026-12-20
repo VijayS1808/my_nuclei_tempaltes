@@ -25,8 +25,15 @@ requests:
       - "{{BaseURL}}/readme.txt"
 
     matchers:
+      - type: status
+        status:
+          - 200
       - type: word
-        words:
-          - "root"
-          - "commit"
         part: body
+        words:
+          - "ref:"
+          - "repositoryformatversion"
+          - "remote"
+          - "commit "
+          - "root "
+    matchers-condition: and

@@ -6,16 +6,28 @@ info:
   severity: info
   description: |
     Detects the presence of the `xmlrpc.php` file in a WordPress installation. This file is used for remote connections to WordPress sites and can be a target for various attacks like DDoS, brute-force attacks, and others.
-  recommendation: |
-    If XML-RPC functionality is not required, it is recommended to disable or block access to the `xmlrpc.php` file to prevent abuse.
+  remediation: |
+    If XML-RPC functionality is not required, disable or block access to the `xmlrpc.php` endpoint to prevent abuse.
   reference:
     - https://wordpress.org/support/article/xml-rpc/
 
 requests:
-  - method: GET
+  - method: POST
     path:
       - "{{BaseURL}}/xmlrpc.php"
+    headers:
+      Content-Type: "application/xml"
+    body: |
+      <?xml version="1.0"?>
+      <methodCall>
+        <methodName>system.listMethods</methodName>
+      </methodCall>
+    matchers-condition: and
     matchers:
+      - type: regex
+        part: body
+        regex:
+          - "(?i)(methodResponse|faultCode|xml-rpc)"
       - type: status
         status:
-          - 405  # Method Not Allowed, indicating the file is present but access is restricted.
+          - 200

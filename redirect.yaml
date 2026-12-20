@@ -36,6 +36,6 @@ requests:
         window=evil.com&redirect_to=evil.com"
     matchers:
       - type: regex
+        part: header
         regex:
           - '(?i)^(?:Location\s*?:\s*?)(?:https?://|//)?(?:[a-zA-Z0-9\-_]*\.)?evil\.com(?:\s*?)$'
-        part: header

@@ -25,9 +25,9 @@ http:
     matchers-condition: and
     matchers:
       - type: word
+        part: header
         words:
           - "Access-Control-Allow-Origin: https://evil.com"
-        part: header
 
       - type: status
         status:
@@ -39,5 +39,3 @@ http:
         group: 1
         regex:
           - "Access-Control-Allow-Origin: (.*)"
-
-# digest: <calculated-digest-here>

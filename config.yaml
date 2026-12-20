@@ -18,9 +18,10 @@ requests:
       - "{{BaseURL}}/config.json"
       - "{{BaseURL}}/git_config.json"
 
-    matchers-condition: or
+    matchers-condition: and
     matchers:
       - type: word
+        part: body
         words:
           - "sftp_password"
           - "ftp_password"
@@ -32,7 +33,6 @@ requests:
           - "DB_PASSWORD"
           - "ADMIN_PASSWORD"
         condition: or  
-        part: body    
       - type: status
         status:
           - 200

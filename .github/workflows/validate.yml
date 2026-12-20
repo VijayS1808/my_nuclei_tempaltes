@@ -1,0 +1,26 @@
+name: Validate Nuclei templates
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Nuclei
+        run: |
+          NUCLEI_VERSION=3.11.1
+          curl -sSfL "https://github.com/projectdiscovery/nuclei/releases/download/v${NUCLEI_VERSION}/nuclei_${NUCLEI_VERSION}_linux_amd64.zip" -o nuclei.zip
+          unzip -q nuclei.zip -d /tmp/nuclei
+          sudo install /tmp/nuclei/nuclei /usr/local/bin/nuclei
+
+      - name: Validate templates
+        run: nuclei -validate -t .

@@ -26,19 +26,19 @@ http:
       - "{{BaseURL}}/wp-config.php~"
       - "{{BaseURL}}/wp-config.new"
       - "{{BaseURL}}/wp-config.php_"
-      - "{{BaseURL}}/wp-config.php"
       - "{{BaseURL}}/../../web.config"
       - "{{BaseURL}}/web.config"
       - "{{BaseURL}}/wp-config.php-backup"
-      - "{{BaseURL}}/http://wp-config.php.save"
-      - "{{BaseURL}}/http://wp-config.php.save"
-      - "{{BaseURL}}/http://wp-config.php.save"
-      - "{{BaseURL}}/http://wp-config.php.save"
+    matchers-condition: and
 
 
       
     matchers:
+      - type: status
+        status:
+          - 200
       - type: word
+        part: body
         words:
           - "DB_NAME"
           - "DB_PASSWORD"
@@ -57,7 +57,3 @@ http:
           - "SECURE_AUTH_SALT"
           - "LOGGED_IN_SALT"
           - "NONCE_SALT"
-        part: body
-      - type: status
-        status:
-          - 200

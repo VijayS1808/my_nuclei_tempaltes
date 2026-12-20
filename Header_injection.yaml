@@ -1,24 +1,80 @@
 id: host-header-injection
 
 info:
-  name: Host Header Injection via X-Forwarded-Host
+  name: Host Header Injection via Forwarding and Override Headers
   author: melbadry9
   severity: low
   description: |
-    Detects Host Header Injection vulnerabilities where an application improperly handles the `X-Forwarded-Host` header. This can lead to potential issues such as web cache poisoning, bypassing security mechanisms, and phishing.
+    Detects host header handling vulnerabilities by sending a unique marker through the Host
+    header and common forwarding or host override headers. Reflected markers in the response
+    body or Location header may indicate cache poisoning, password-reset poisoning, or
+    malicious redirect behavior.
+  classification:
+    cwe-id: CWE-755
   remediation: |
-    Validate and sanitize the `Host` and `X-Forwarded-Host` headers. Ensure only trusted values are accepted and consider whitelisting allowed domains or rejecting invalid headers.
+    Use an allowlist of trusted hostnames, derive absolute URLs from server configuration,
+    and reject unknown Host, forwarding, and override headers.
   reference:
     - https://owasp.org/www-community/vulnerabilities/Unvalidated_Redirects_and_Forwards
+    - https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/17-Testing_for_Host_Header_Injection
+  tags:
+    - host-header
+    - injection
+    - cache-poisoning
+    - redirect
 
 requests:
-  - method: GET
-    headers:
-      X-Forwarded-Host: "0021e78f48fe6525798294b7711c6f72.com"
-    path:
-      - "{{BaseURL}}/"
+  - raw:
+      - |
+        GET / HTTP/1.1
+        Host: {{randstr}}.example.com
+
+      - |
+        GET / HTTP/1.1
+        Host: {{Hostname}}
+        X-Forwarded-Host: {{randstr}}.example.com
+
+      - |
+        GET / HTTP/1.1
+        Host: {{Hostname}}
+        Forwarded: for=127.0.0.1;host={{randstr}}.example.com
+
+      - |
+        GET / HTTP/1.1
+        Host: {{Hostname}}
+        X-Host: {{randstr}}.example.com
+
+      - |
+        GET / HTTP/1.1
+        Host: {{Hostname}}
+        X-Original-Host: {{randstr}}.example.com
+
+      - |
+        GET / HTTP/1.1
+        Host: {{Hostname}}
+        X-HTTP-Host-Override: {{randstr}}.example.com
+
+      - |
+        GET / HTTP/1.1
+        Host: {{Hostname}}
+        X-Forwarded-Server: {{randstr}}.example.com
+
+      - |
+        GET / HTTP/1.1
+        Host: {{Hostname}}
+        X-Rewrite-URL: /{{randstr}}.example.com
+
+    stop-at-first-match: true
+    matchers-condition: or
     matchers:
       - type: word
         words:
-          - "0021e78f48fe6525798294b7711c6f72"
+          - "{{randstr}}"
         part: body
+        condition: and
+
+      - type: word
+        words:
+          - "{{randstr}}"
+        part: header
+        condition: and

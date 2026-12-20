@@ -45,13 +45,12 @@ requests:
       - "{{BaseURL}}/e%2f/etc/passwd"
       - "{{BaseURL}}/e%5c..%2e%2e%2f/etc/passwd"
 
-    matcher-condition: and
+    matchers-condition: and
     matchers:
       - type: status
         status:
           - 200
       - type: regex
         regex:
-          - "root:[x*] :0:0"
-          - "\\[(font|extension|file)s\\]"
+          - "root:[x*]:0:0:"
         part: body
