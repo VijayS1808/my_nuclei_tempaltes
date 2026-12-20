@@ -35,17 +35,53 @@ http:
       - "{{BaseURL}}/public/config.js"
       - "{{BaseURL}}/config.js"
       - "{{BaseURL}}/firebase-config.js"
+      - "{{BaseURL}}/firebase-config.json"
+      - "{{BaseURL}}/firebase.json"
       - "{{BaseURL}}/firebase.js"
-      - "{{BaseURL}}/js/firebase-config.js"
-      - "{{BaseURL}}/assets/js/firebase-config.js"
+      - "{{BaseURL}}/firebase-messaging-sw.js"
+      - "{{BaseURL}}/public/firebase-config.js"
+      - "{{BaseURL}}/public/firebase-config.json"
+      - "{{BaseURL}}/public/firebase.js"
+      - "{{BaseURL}}/public/js/firebase-config.js"
+      - "{{BaseURL}}/public/js/firebase.js"
+      - "{{BaseURL}}/public/config/firebase.js"
+      - "{{BaseURL}}/src/firebase.js"
+      - "{{BaseURL}}/src/firebase-config.js"
+      - "{{BaseURL}}/src/firebase/firebase.js"
+      - "{{BaseURL}}/src/firebase/config.js"
+      - "{{BaseURL}}/src/config/firebase.js"
+      - "{{BaseURL}}/app/firebase.js"
+      - "{{BaseURL}}/app/firebase-config.js"
+      - "{{BaseURL}}/app/config/firebase.js"
       - "{{BaseURL}}/config/firebase.js"
+      - "{{BaseURL}}/config/firebase-config.js"
+      - "{{BaseURL}}/firebase/config.js"
+      - "{{BaseURL}}/js/firebase-config.js"
+      - "{{BaseURL}}/js/firebase.js"
+      - "{{BaseURL}}/js/config/firebase.js"
+      - "{{BaseURL}}/assets/js/firebase-config.js"
+      - "{{BaseURL}}/assets/js/firebase.js"
+      - "{{BaseURL}}/assets/firebase-config.js"
+      - "{{BaseURL}}/static/firebase-config.js"
+      - "{{BaseURL}}/static/firebase.js"
+      - "{{BaseURL}}/static/js/firebase-config.js"
+      - "{{BaseURL}}/static/js/firebase.js"
+      - "{{BaseURL}}/scripts/firebase.js"
+      - "{{BaseURL}}/scripts/firebase-config.js"
       - "{{BaseURL}}/__/firebase/init.js"
+      - "{{BaseURL}}/__/firebase/init.json"
+      - "{{BaseURL}}/.well-known/firebase.json"
+      - "{{BaseURL}}/.env"
+      - "{{BaseURL}}/.env.local"
+      - "{{BaseURL}}/.env.development"
+      - "{{BaseURL}}/.env.production"
     stop-at-first-match: true
     matchers-condition: and
     matchers:
       - type: regex
         regex:
           - '(?i)[\x22\x27]?apiKey[\x22\x27]?\s*[:=]\s*[\x22\x27][A-Za-z0-9_-]{20,}[\x22\x27]'
+          - '(?i)(?:NEXT_PUBLIC_|VITE_|REACT_APP_|FIREBASE_)?API_KEY\s*[:=]\s*[\x22\x27]?[A-Za-z0-9_-]{20,}'
         part: body
       - type: status
         status:
