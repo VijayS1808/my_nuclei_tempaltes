@@ -17,6 +17,25 @@ requests:
       - "{{BaseURL}}/database-config.json"
       - "{{BaseURL}}/config.json"
       - "{{BaseURL}}/git_config.json"
+      - "{{BaseURL}}/.env"
+      - "{{BaseURL}}/.env.local"
+      - "{{BaseURL}}/.env.development"
+      - "{{BaseURL}}/.env.production"
+      - "{{BaseURL}}/config.yaml"
+      - "{{BaseURL}}/config.yml"
+      - "{{BaseURL}}/settings.json"
+      - "{{BaseURL}}/settings.yaml"
+      - "{{BaseURL}}/settings.yml"
+      - "{{BaseURL}}/appsettings.json"
+      - "{{BaseURL}}/appsettings.Development.json"
+      - "{{BaseURL}}/appsettings.Production.json"
+      - "{{BaseURL}}/application.properties"
+      - "{{BaseURL}}/application.yml"
+      - "{{BaseURL}}/application.yaml"
+      - "{{BaseURL}}/web.config"
+      - "{{BaseURL}}/php.ini"
+      - "{{BaseURL}}/wp-config.php"
+      - "{{BaseURL}}/config.php"
 
     matchers-condition: and
     matchers:
@@ -32,7 +51,13 @@ requests:
           - "DB_USER"
           - "DB_PASSWORD"
           - "ADMIN_PASSWORD"
-        condition: or  
+          - "APP_ENV"
+          - "APP_KEY"
+          - "SECRET_KEY"
+          - "API_KEY"
+          - "password"
+          - "connectionString"
+        condition: or
       - type: status
         status:
           - 200
